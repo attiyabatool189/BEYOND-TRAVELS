@@ -210,6 +210,368 @@
       </div>
     </section>
 
+    <!-- ===================== DESTINATIONS ===================== -->
+    <section id="destinations" class="section" aria-labelledby="destTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Popular destinations</p>
+          <h2 id="destTitle">Explore Pakistan's Most Beautiful Places</h2>
+          <p class="section-sub">Search and filter destinations, then open one to see its related tour packages.</p>
+        </div>
+
+        <div id="destCarousel" class="carousel slide dest-carousel mb-5" data-bs-ride="false" aria-label="Featured destinations">
+          <div class="carousel-indicators" id="destCarouselIndicators"></div>
+          <div class="carousel-inner" id="destCarouselInner"></div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#destCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#destCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span></button>
+        </div>
+
+        <form class="filter-bar" id="destFilters" role="search" aria-label="Filter destinations">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-lg-3">
+              <label for="destSearch" class="form-label">Search</label>
+              <div class="input-group"><span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input id="destSearch" type="search" class="form-control" placeholder="Name, lake, fort..." autocomplete="off"></div>
+            </div>
+            <div class="col-6 col-lg-2"><label for="destRegion" class="form-label">Region</label><select id="destRegion" class="form-select"></select></div>
+            <div class="col-6 col-lg-2"><label for="destType" class="form-label">Adventure type</label><select id="destType" class="form-select"></select></div>
+            <div class="col-6 col-lg-2"><label for="destDuration" class="form-label">Trip duration</label>
+              <select id="destDuration" class="form-select">
+                <option value="">Any length</option><option value="1-2">1-2 days</option><option value="3-4">3-4 days</option><option value="5-6">5-6 days</option><option value="7-99">7+ days</option>
+              </select></div>
+            <div class="col-6 col-lg-2"><label for="destBudget" class="form-label">Budget (from)</label>
+              <select id="destBudget" class="form-select">
+                <option value="">Any budget</option><option value="0-15000">Up to PKR 15,000</option><option value="15001-25000">PKR 15,001-25,000</option><option value="25001-40000">PKR 25,001-40,000</option><option value="40001-999999">Above PKR 40,000</option>
+              </select></div>
+            <div class="col-12 col-lg-1"><button type="button" id="destReset" class="btn btn-outline-emerald w-100" title="Reset filters"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span class="visually-hidden">Reset destination filters</span></button></div>
+          </div>
+        </form>
+        <p class="result-count" id="destCount" role="status" aria-live="polite"></p>
+        <div class="row g-4" id="destGrid"></div>
+        <div id="destEmpty" class="empty-state d-none">
+          <i class="bi bi-map" aria-hidden="true"></i>
+          <h3>No destinations match</h3>
+          <p>Try a different search term or clear a filter.</p>
+          <button type="button" class="btn btn-emerald" data-action="reset-destinations">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PACKAGES ===================== -->
+    <section id="packages" class="section section-tint" aria-labelledby="pkgTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Tour packages</p>
+          <h2 id="pkgTitle">Compare Tour Packages</h2>
+          <p class="section-sub">Prices and schedules come from the supplied package data. Anything not supplied reads "Contact for details".</p>
+        </div>
+
+        <div id="searchSummary" class="alert alert-info d-none" role="status"></div>
+
+        <button class="btn btn-emerald d-lg-none w-100 mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#pkgFilterCollapse" aria-expanded="false" aria-controls="pkgFilterCollapse">
+          <i class="bi bi-sliders me-2" aria-hidden="true"></i>Search, filter &amp; sort
+        </button>
+        <div class="collapse d-lg-block" id="pkgFilterCollapse">
+          <form class="filter-bar" id="pkgFilters" role="search" aria-label="Filter tour packages">
+            <div class="row g-3">
+              <div class="col-12 col-lg-4">
+                <label for="pkgSearch" class="form-label">Search packages</label>
+                <div class="input-group"><span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                  <input id="pkgSearch" type="search" class="form-control" placeholder="Destination, package name, attraction..." autocomplete="off"></div>
+              </div>
+              <div class="col-6 col-lg-2"><label for="pkgDuration" class="form-label">Duration</label>
+                <select id="pkgDuration" class="form-select"><option value="">Any length</option><option value="1-2">1-2 days</option><option value="3-4">3-4 days</option><option value="5-6">5-6 days</option><option value="7-99">7+ days</option></select></div>
+              <div class="col-6 col-lg-2"><label for="pkgCategory" class="form-label">Tour category</label>
+                <select id="pkgCategory" class="form-select"><option value="">All categories</option><option value="weekly-group">Weekly group tours</option><option value="detailed">Detailed northern tours</option><option value="reference">Reference offers</option></select></div>
+              <div class="col-6 col-lg-2"><label for="pkgMinBudget" class="form-label">Min budget</label>
+                <div class="input-group"><span class="input-group-text">PKR</span><input id="pkgMinBudget" type="number" inputmode="numeric" min="0" step="500" class="form-control" placeholder="0"></div></div>
+              <div class="col-6 col-lg-2"><label for="pkgMaxBudget" class="form-label">Max budget</label>
+                <div class="input-group"><span class="input-group-text">PKR</span><input id="pkgMaxBudget" type="number" inputmode="numeric" min="0" step="500" class="form-control" placeholder="Any"></div></div>
+              <div class="col-6 col-lg-2"><label for="pkgCity" class="form-label">Departure city</label><select id="pkgCity" class="form-select"></select></div>
+              <div class="col-6 col-lg-2"><label for="pkgDay" class="form-label">Departure day</label><select id="pkgDay" class="form-select"></select></div>
+              <div class="col-6 col-lg-2"><label for="pkgAccommodation" class="form-label">Accommodation</label>
+                <select id="pkgAccommodation" class="form-select">
+                  <option value="">Any</option>
+                  <option value="hotel-confirmed">Hotel stay listed in package</option>
+                  <option value="unspecified">Accommodation terms to confirm</option>
+                  <option value="custom">Own / separate stay (custom quote)</option>
+                </select></div>
+              <div class="col-6 col-lg-2"><label for="pkgPriceType" class="form-label">Price type</label>
+                <select id="pkgPriceType" class="form-select"><option value="">Per person</option><option value="couple">Couple rate available</option></select></div>
+              <div class="col-12 col-lg-2"><label for="pkgSort" class="form-label">Sort by</label>
+                <select id="pkgSort" class="form-select">
+                  <option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option>
+                  <option value="duration-asc">Shortest duration</option><option value="duration-desc">Longest duration</option>
+                  <option value="name-asc">Destination name (A-Z)</option>
+                </select></div>
+              <div class="col-12 col-lg-2 d-flex align-items-end"><button type="button" id="pkgReset" class="btn btn-outline-emerald w-100"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reset filters</button></div>
+              <div class="col-12"><p class="form-text mb-0">Departure city filter also lists packages whose departure city was not specified in the source; their cards say "city to be confirmed".</p></div>
+            </div>
+          </form>
+        </div>
+
+        <p class="result-count" id="pkgCount" role="status" aria-live="polite"></p>
+        <div class="row g-4" id="pkgGrid"></div>
+        <div id="pkgEmpty" class="empty-state d-none">
+          <i class="bi bi-signpost-split" aria-hidden="true"></i>
+          <h3>No packages match your filters</h3>
+          <p>Loosen the budget or duration, or send a custom inquiry and we'll help you plan.</p>
+          <div class="d-flex gap-2 justify-content-center flex-wrap">
+            <button type="button" class="btn btn-emerald" data-action="reset-packages">Reset filters</button>
+            <button type="button" class="btn btn-outline-emerald" data-action="open-custom-inquiry">Send a custom inquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WEEKLY GROUP TOURS ===================== -->
+    <section id="group-tours" class="section group-section" aria-labelledby="groupTitle">
+      <div class="container">
+        <div class="section-head text-white">
+          <p class="eyebrow text-teal">Weekly group tours</p>
+          <h2 id="groupTitle" class="text-white">Explore the Beauty of Pakistan</h2>
+          <p class="section-sub text-mint">Scheduled group departures from Lahore and Islamabad. Starting prices per person.</p>
+        </div>
+        <div class="table-responsive group-table-wrap">
+          <table class="table table-borderless align-middle group-table mb-0">
+            <caption class="visually-hidden">Weekly group tours with duration, starting price and departure schedule</caption>
+            <thead>
+              <tr><th scope="col">Tour</th><th scope="col">Days</th><th scope="col">From (per person)</th><th scope="col">Lahore departure</th><th scope="col">Islamabad departure</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+            </thead>
+            <tbody id="groupTableBody"></tbody>
+          </table>
+        </div>
+        <p class="small text-mint mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Schedules may require confirmation before booking. Per-person prices are shown; no couple rates were supplied for group tours.</p>
+      </div>
+    </section>
+
+    <!-- ===================== HOTELS ===================== -->
+    <section id="hotels" class="section" aria-labelledby="hotelTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Hotels &amp; stays</p>
+          <h2 id="hotelTitle">Find Your Perfect Stay</h2>
+          <p class="section-sub">Discover hotels, resorts, lodges and cottages across Pakistan's most beautiful destinations.</p>
+        </div>
+        <div class="alert alert-warning d-flex gap-2" role="note">
+          <i class="bi bi-exclamation-triangle-fill mt-1" aria-hidden="true"></i>
+          <div><strong>Verification in progress.</strong> Prices, ratings and amenities are shown only when they come from a checked source; until then a property stays marked as unverified. BEYOND TRAVELS does not provide live hotel reservations. Property rates and availability must be confirmed directly.</div>
+        </div>
+        <form class="filter-bar" id="hotelFilters" role="search" aria-label="Filter hotels and stays">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-lg-4"><label for="hotelSearch" class="form-label">Search stays</label>
+              <div class="input-group"><span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input id="hotelSearch" type="search" class="form-control" placeholder="Property name or destination" autocomplete="off"></div></div>
+            <div class="col-6 col-lg-2"><label for="hotelRegion" class="form-label">Destination</label><select id="hotelRegion" class="form-select"></select></div>
+            <div class="col-6 col-lg-2"><label for="hotelType" class="form-label">Type</label><select id="hotelType" class="form-select"></select></div>
+            <div class="col-6 col-lg-2"><label for="hotelVerify" class="form-label">Verification</label>
+              <select id="hotelVerify" class="form-select"><option value="">Any status</option><option value="verified">Verified</option><option value="partial">Partially verified</option><option value="unverified">Unverified</option></select></div>
+            <div class="col-6 col-lg-2"><label for="hotelRating" class="form-label">Min. rating</label>
+              <select id="hotelRating" class="form-select"><option value="">Any rating</option><option value="3">3.0 and above</option><option value="3.5">3.5 and above</option><option value="4">4.0 and above</option><option value="4.5">4.5 and above</option></select></div>
+            <div class="col-6 col-lg-3 d-none" id="hotelBudgetWrap"><label for="hotelBudget" class="form-label">Max price per night</label>
+              <div class="input-group"><span class="input-group-text">PKR</span><input id="hotelBudget" type="number" min="0" step="500" class="form-control" placeholder="Any"></div></div>
+            <div class="col-6 col-lg-3"><label for="hotelSort" class="form-label">Sort by</label>
+              <select id="hotelSort" class="form-select"><option value="">Default order</option><option value="name">Property name (A-Z)</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating">Rating: high to low</option></select></div>
+            <div class="col-12 col-lg-auto d-none" id="hotelAmenityWrap"><fieldset><legend class="form-label">Verified amenities</legend><div class="d-flex flex-wrap gap-2" id="hotelAmenities"></div></fieldset></div>
+            <div class="col-12 col-lg-2"><button type="button" id="hotelReset" class="btn btn-outline-emerald w-100"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reset</button></div>
+          </div>
+        </form>
+        <p class="result-count" id="hotelCount" role="status" aria-live="polite"></p>
+        <div class="row g-4" id="hotelGrid"></div>
+        <div class="text-center mt-4"><button type="button" id="hotelMore" class="btn btn-outline-emerald px-4 d-none">Show more stays</button></div>
+        <div id="hotelEmpty" class="empty-state d-none">
+          <i class="bi bi-building-slash" aria-hidden="true"></i>
+          <h3>No stays match</h3><p>Try another destination or type.</p>
+          <button type="button" class="btn btn-emerald" data-action="reset-hotels">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PLANNER ===================== -->
+    <section id="planner" class="section section-tint" aria-labelledby="plannerTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Trip planner</p>
+          <h2 id="plannerTitle">Plan Your Trip &amp; Estimate the Cost</h2>
+          <p class="section-sub">Estimates use only configured package prices. Where a price isn't confirmed you'll get a custom-quote status, not a made-up total.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <form id="plannerForm" class="card bt-card p-4" novalidate aria-label="Trip planner">
+              <div class="row g-3">
+                <div class="col-md-6"><label for="plDestination" class="form-label">Destination</label><select id="plDestination" class="form-select"></select></div>
+                <div class="col-md-6"><label for="plPackage" class="form-label">Package <span class="req" aria-hidden="true">*</span></label><select id="plPackage" class="form-select" required></select></div>
+                <div class="col-md-4"><label for="plCity" class="form-label">Departure city</label><select id="plCity" class="form-select"></select></div>
+                <div class="col-md-4"><label for="plDate" class="form-label">Travel date</label><input id="plDate" type="date" class="form-control"></div>
+                <div class="col-md-4"><label for="plTravelers" class="form-label">Travelers</label><input id="plTravelers" type="number" inputmode="numeric" min="1" max="40" value="2" class="form-control"></div>
+                <div class="col-12">
+                  <fieldset>
+                    <legend class="form-label">Traveler category</legend>
+                    <div class="btn-group w-100" role="group" aria-label="Traveler category">
+                      <input type="radio" class="btn-check" name="plCategory" id="plCatIndividual" value="individual" checked>
+                      <label class="btn btn-outline-emerald" for="plCatIndividual">Individuals (per-person rate)</label>
+                      <input type="radio" class="btn-check" name="plCategory" id="plCatCouple" value="couple">
+                      <label class="btn btn-outline-emerald" for="plCatCouple">Couples (couple rate)</label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="col-12">
+                  <fieldset>
+                    <legend class="form-label">Accommodation preference</legend>
+                    <div class="row g-2" id="plAccommodation"></div>
+                  </fieldset>
+                </div>
+                <div class="col-md-6 d-none" id="plRoomWrap"><label for="plRoomSharing" class="form-label">Room sharing</label>
+                  <select id="plRoomSharing" class="form-select">
+                    <option value="">As per package</option><option value="double">Double occupancy</option><option value="triple">Triple sharing</option><option value="quad">Quad sharing</option><option value="single">Single room (ask for rate)</option>
+                  </select></div>
+                <div class="col-12">
+                  <fieldset>
+                    <legend class="form-label">Optional services needed</legend>
+                    <div class="d-flex flex-wrap gap-3">
+                      <div class="form-check"><input class="form-check-input" type="checkbox" id="svcTransport" value="Transport"><label class="form-check-label" for="svcTransport">Transport</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" id="svcSightseeing" value="Sightseeing"><label class="form-check-label" for="svcSightseeing">Sightseeing</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" id="svcTransfers" value="Airport / city transfers"><label class="form-check-label" for="svcTransfers">Airport / city transfers</label></div>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="col-12 d-flex flex-wrap gap-2">
+                  <button type="submit" class="btn btn-emerald"><i class="bi bi-calculator me-1" aria-hidden="true"></i>Update Estimate</button>
+                  <button type="button" id="plReset" class="btn btn-outline-secondary">Reset Planner</button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-5">
+            <aside class="card bt-card p-4 planner-summary" aria-labelledby="plSummaryTitle" aria-live="polite">
+              <h3 id="plSummaryTitle" class="h5 fw-bold mb-3">Your estimate</h3>
+              <div id="plSummary"></div>
+              <button type="button" id="plContinue" class="btn btn-accent w-100 mt-3" disabled>Continue to Booking <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button>
+              <button type="button" id="plSave" class="btn btn-outline-emerald w-100 mt-2" disabled><i class="bi bi-bookmark-plus me-1" aria-hidden="true"></i>Save this plan</button>
+              <p class="small text-muted mt-2 mb-0" id="plSaveNote">Saved plans are not bookings. When you are signed in they are kept in your account. <a href="#dashboard/trips">View saved plans</a></p>
+              <p class="small text-muted mt-3 mb-0">An estimate is not a quote, a booking or a price guarantee.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PICKUP & DEPARTURES ===================== -->
+    <section id="pickup" class="section" aria-labelledby="pickupTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Pickup &amp; departures</p>
+          <h2 id="pickupTitle">Where and When You Can Join</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="card bt-card p-4 h-100">
+              <h3 class="h5 fw-bold"><i class="bi bi-geo-alt-fill text-emerald me-2" aria-hidden="true"></i>Reference pickup locations</h3>
+              <ul class="pickup-list list-unstyled mt-3 mb-3" id="pickupList"></ul>
+              <p class="mb-2" id="pickupNote"></p>
+              <p class="small text-muted mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Schedules may require confirmation before booking. Each package has its own schedule; one timetable does not apply to all tours.</p>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="card bt-card p-4 h-100">
+              <h3 class="h5 fw-bold"><i class="bi bi-calendar-week text-emerald me-2" aria-hidden="true"></i>Departure board</h3>
+              <p class="small text-muted">Number of listed packages by departure day. Select a count to filter the catalog.</p>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                  <caption class="visually-hidden">Packages by departure day and city</caption>
+                  <thead><tr><th scope="col">Day</th><th scope="col">Lahore (night)</th><th scope="col">Islamabad (morning)</th><th scope="col">City not specified</th></tr></thead>
+                  <tbody id="departureBoard"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section id="how-it-works" class="section section-tint" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Simple process</p><h2 id="howTitle">How It Works</h2></div>
+        <ol class="row g-4 list-unstyled steps" id="stepsList"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== INSPIRATION ===================== -->
+    <section id="inspiration" class="section" aria-labelledby="inspTitle">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Travel inspiration</p><h2 id="inspTitle">Stories &amp; Guides</h2>
+          <p class="section-sub">Discover the landscapes, seasons, routes and experiences that make Pakistan unforgettable.</p></div>
+        <div class="row g-4" id="articleGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== WHAT TO EXPECT ===================== -->
+    <section id="stories" class="section section-tint" aria-labelledby="storiesTitle">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Travel stories</p><h2 id="storiesTitle">What to Expect</h2>
+          <p class="section-sub">We haven't published customer reviews yet. Here is what you can expect from the planning experience on this site.</p></div>
+        <div class="row g-4" id="expectGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="section" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faqTitle">Frequently Asked Questions</h2></div>
+        <div class="row justify-content-center"><div class="col-lg-9"><div class="accordion bt-accordion" id="faqAccordion"></div></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section section-tint" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <p class="eyebrow">About us</p>
+            <h2 id="aboutTitle" class="fw-bold">About BEYOND TRAVELS</h2>
+            <p>BEYOND TRAVELS is a tourism and adventure-planning platform focused on Northern Pakistan and other popular destinations across the country. We help travelers compare tour packages, explore places to stay, choose their own accommodation arrangements and send a clear booking inquiry.</p>
+            <p>We keep package information transparent: what is listed is what was supplied, and anything unconfirmed is marked so you can ask before you commit.</p>
+            <p class="small text-muted mb-0">Some packages in this catalog are reference offers supplied by Arshyan Travels &amp; Tours. BEYOND TRAVELS is not affiliated with that company.</p>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-6"><div class="stat-card"><strong id="statPackages">-</strong><span>Tour packages listed</span></div></div>
+              <div class="col-6"><div class="stat-card"><strong id="statDestinations">-</strong><span>Destinations</span></div></div>
+              <div class="col-6"><div class="stat-card"><strong id="statStays">-</strong><span>Listed stays (unverified)</span></div></div>
+              <div class="col-6"><div class="stat-card"><strong id="statPickups">-</strong><span>Reference pickup cities</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Contact</p><h2 id="contactTitle">Talk to BEYOND TRAVELS</h2></div>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <form id="contactForm" class="card bt-card p-4" novalidate aria-label="Contact form">
+              <div class="row g-3">
+                <div class="col-md-6"><div class="form-floating"><input type="text" class="form-control" id="ctName" placeholder="Your name" required autocomplete="name"><label for="ctName">Full name</label><div class="invalid-feedback">Please enter your name.</div></div></div>
+                <div class="col-md-6"><div class="form-floating"><input type="email" class="form-control" id="ctEmail" placeholder="you@example.com" required autocomplete="email"><label for="ctEmail">Email address</label><div class="invalid-feedback">Enter a valid email address.</div></div></div>
+                <div class="col-12"><div class="form-floating"><textarea class="form-control" id="ctMessage" placeholder="Message" style="height:140px" required minlength="10"></textarea><label for="ctMessage">Your message</label><div class="invalid-feedback">Please write at least 10 characters.</div></div></div>
+                <div class="col-12"><button type="submit" class="btn btn-emerald px-4"><i class="bi bi-send me-1" aria-hidden="true"></i>Send message</button></div>
+              </div>
+              <div id="contactResult" class="mt-3" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+          <div class="col-lg-5">
+            <div class="card bt-card p-4 h-100">
+              <h3 class="h5 fw-bold mb-3">Get in touch</h3>
+              <ul class="list-unstyled contact-list mb-3" id="contactInfo"></ul>
+              <div id="socialLinks" class="d-flex gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===================== FOOTER ===================== -->
@@ -224,11 +586,11 @@
           <p class="text-mint small">Discover, compare and plan journeys across Northern Pakistan and beyond.</p>
         </div>
         <div class="col-6 col-lg-2"><h2 class="h6 text-white">Quick links</h2>
-          <ul class="list-unstyled footer-links"><li><a href="/">Home</a></li><li><a href="/destinations">Destinations</a></li><li><a href="/packages">Tour Packages</a></li><li><a href="/hotels">Hotels &amp; Stays</a></li><li><a href="/planner">Plan Your Trip</a></li><li><a href="/contact#faq">FAQ</a></li></ul></div>
+          <ul class="list-unstyled footer-links"><li><a href="/">Home</a></li><li><a href="/destinations">Destinations</a></li><li><a href="/packages">Tour Packages</a></li><li><a href="/hotels">Hotels &amp; Stays</a></li><li><a href="/planner">Plan Your Trip</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
         <div class="col-6 col-lg-3"><h2 class="h6 text-white">Destinations</h2>
           <ul class="list-unstyled footer-links" id="footerDestinations"></ul></div>
         <div class="col-12 col-lg-3"><h2 class="h6 text-white">Explore</h2>
-          <ul class="list-unstyled footer-links"><li><a href="/packages#group-tours">Weekly group tours</a></li><li><a href="/packages#pickup">Pickup &amp; departures</a></li><li><a href="/hotels">Hotel directory</a></li><li><a href="/contact">Contact</a></li><li><a href="#dashboard">My Travel dashboard</a></li></ul></div>
+          <ul class="list-unstyled footer-links"><li><a href="/#group-tours">Weekly group tours</a></li><li><a href="/#pickup">Pickup &amp; departures</a></li><li><a href="/hotels">Hotel directory</a></li><li><a href="/contact">Contact</a></li><li><a href="#dashboard">My Travel dashboard</a></li></ul></div>
       </div>
       <hr class="border-secondary-subtle my-4">
       <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-mint">

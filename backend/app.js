@@ -43,7 +43,7 @@ const publicPages = [
 
 for (const page of publicPages) {
   app.get([`/${page}`, `/${page}.html`], (req, res) => {
-    res.sendFile(path.join(ROOT, `${page}.html`));
+    res.redirect(`/#${page}`);
   });
 }
   // STATIC FRONTEND FILES

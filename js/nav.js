@@ -22,6 +22,32 @@
   // where each section lives, for old "#section" links and buttons
   BT.sectionUrls = {"home": "/", "destinations": "/destinations", "packages": "/packages", "hotels": "/hotels", "planner": "/planner", "about": "/about", "contact": "/contact", "group-tours": "/packages#group-tours", "pickup": "/packages#pickup", "how-it-works": "/planner#how-it-works", "stories": "/destinations#stories", "inspiration": "/destinations#inspiration", "faq": "/contact#faq"};
 
+  /* ------------------------------------------- single URL: one view at a time */
+  const VIEWS = {
+    home: ["home", "offers", "featured", "why"],
+    destinations: ["destinations", "inspiration", "stories"],
+    packages: ["packages", "group-tours", "pickup"],
+    hotels: ["hotels"],
+    planner: ["planner", "how-it-works"],
+    about: ["about"],
+    contact: ["contact", "faq"]
+  };
+  const viewOf = (id) => Object.keys(VIEWS).find((v) => VIEWS[v].includes(id));
+  let currentView = "home";
+  /** Show the view that holds a section. The address stays "/"; history remembers the view. */
+  BT.showView = function (id, { push = true, scroll = true } = {}) {
+    const view = viewOf(id) || "home";
+    const changed = view !== currentView;
+    currentView = view;
+    document.body.dataset.page = view;
+    $$("#main > section").forEach((s) => { s.hidden = !VIEWS[view].includes(s.id); });
+    history[push && changed ? "pushState" : "replaceState"]({ view }, "", "/");
+    PublicNav.setActive(view);
+    const target = id !== view && document.getElementById(id);
+    if (scroll && target) target.scrollIntoView();
+    else if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
   /* ---------------------------------------------------------------- config */
   const NAV = {
     /* spy = page sections that should highlight this item while scrolling */
@@ -170,31 +196,9 @@
     },
     spySections: null,
     updateSpy() {
-  if (Router.view !== "public") return;
-
-  const currentPage = location.pathname.replace(/\/$/, "") || "/";
-
-  const pageMap = {
-    "/": "home",
-    "/index.html": "home",
-    "/home": "home",
-    "/destinations": "destinations",
-    "/destinations.html": "destinations",
-    "/packages": "packages",
-    "/packages.html": "packages",
-    "/hotels": "hotels",
-    "/hotels.html": "hotels",
-    "/planner": "planner",
-    "/planner.html": "planner",
-    "/about": "about",
-    "/about.html": "about",
-    "/contact": "contact",
-    "/contact.html": "contact"
-  };
-
-  const activePage = pageMap[currentPage] || "home";
-  this.setActive(activePage);
-},
+      if (Router.view !== "public") return;
+      this.setActive(currentView);
+    },
     setActive(id) {
       $$("#mainNav [data-nav], #publicDrawer [data-nav]").forEach((a) => {
         const on = a.dataset.nav === id;
@@ -312,6 +316,7 @@
       document.title = BT.baseTitle;
       // the section is on another page: go there
       if (id && id !== "home" && BT.sectionUrls[id] && !document.getElementById(id)) { window.location.assign(BT.sectionUrls[id]); return; }
+      BT.showView(id || (history.state && history.state.view) || currentView, { push: !this.firstRun, scroll: !!id });
       if (this.firstRun && id) requestAnimationFrame(() => { const t = document.getElementById(id); if (t) t.scrollIntoView(); });
       if (was !== "public") {                       // browser couldn't scroll while the page was hidden
         const t = id && document.getElementById(id);
@@ -381,6 +386,19 @@
   };
 
   BT.router = Router;
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.target === "_blank") return;
+    const href = a.getAttribute("href");
+    const paths = { "/": "home", "/destinations": "destinations", "/packages": "packages", "/hotels": "hotels", "/planner": "planner", "/about": "about", "/contact": "contact" };
+    const id = href.startsWith("/#") ? href.slice(2) : href.startsWith("#") ? href.slice(1) : paths[href.split("#")[0]] && (href.split("#")[1] || paths[href.split("#")[0]]);
+    if (!id || !viewOf(id) || Router.view !== "public") return;
+    if (e.defaultPrevented) return;            // e.g. footer destination names open a pop-up
+    e.preventDefault();
+    BT.showView(id);
+  });
+  window.addEventListener("popstate", (e) => { if (e.state && e.state.view) BT.showView(e.state.view, { push: false }); });
 
   function init() {
     PublicNav.init();

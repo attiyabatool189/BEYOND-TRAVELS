@@ -74,7 +74,6 @@
   /** Shows a modal; if another one is open, closes it first so they don't stack. */
   function showModal(id) {
     const target = document.getElementById(id);
-    if (!target && BT.sectionUrls[id]) { window.location.assign(BT.sectionUrls[id]); return; }
     const open = $$(".modal.show").filter((m) => m.id !== id);
     if (!hasBootstrap) return;
     if (!open.length) { getModal(id).show(); return; }
@@ -106,6 +105,7 @@
 
   function scrollToSection(id) {
     if (BT.router && BT.router.isDashboard()) { BT.router.goPublic(id); return; }   // leave the dashboard first
+    BT.showView(id, { scroll: false });
     const target = document.getElementById(id);
     if (target) target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
