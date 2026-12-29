@@ -1268,7 +1268,7 @@
     $("#statDestinations").textContent = destinations.length;
     $("#statStays").textContent = hotels.length;
     $("#statPickups").textContent = config.pickupLocations.length;
-    $("#footerDestinations").innerHTML = destinations.slice(0, 8).map((d) => `<li><a href="#destinations" data-action="view-destination" data-id="${esc(d.id)}">${esc(d.name)}</a></li>`).join("");
+   $("#footerDestinations").innerHTML = destinations.slice(0, 8).map((d) => `<li><a href="/destinations" data-action="view-destination" data-id="${esc(d.id)}">${esc(d.name)}</a></li>`).join("");
     $("#year").textContent = new Date().getFullYear();
   }
 

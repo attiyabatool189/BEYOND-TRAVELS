@@ -31,22 +31,21 @@ function createApp(env) {
     res.sendFile(path.join(ROOT, "index.html"));
   });
 
-  // SEPARATE FRONTEND PAGES
-  const publicPages = [
-    "destinations",
-    "packages",
-    "hotels",
-    "about",
-    "contact",
-    "planner"
-  ];
+// SEPARATE FRONTEND PAGES
+const publicPages = [
+  "destinations",
+  "packages",
+  "hotels",
+  "about",
+  "contact",
+  "planner"
+];
 
-  for (const page of publicPages) {
-    app.get(`/${page}.html`, (req, res) => {
-      res.sendFile(path.join(ROOT, `${page}.html`));
-    });
-  }
-
+for (const page of publicPages) {
+  app.get([`/${page}`, `/${page}.html`], (req, res) => {
+    res.sendFile(path.join(ROOT, `${page}.html`));
+  });
+}
   // STATIC FRONTEND FILES
   for (const dir of ["css", "js", "assets"]) {
     app.use(`/${dir}`, express.static(path.join(ROOT, dir)));

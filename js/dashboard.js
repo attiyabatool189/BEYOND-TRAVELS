@@ -42,9 +42,22 @@
   const pageHead = (title, lead) => `
     <header class="dash-page-head"><h1 class="h3 fw-bold" tabindex="-1">${esc(title)}</h1>${lead ? `<p class="text-muted mb-0">${esc(lead)}</p>` : ""}</header>
     ${store().persistent ? "" : `<div class="alert alert-warning small" role="note">Your browser is blocking local storage, so anything you save is kept only until you close this tab.</div>`}`;
-  const goto = (hash, text, cls = "btn btn-sm btn-outline-emerald") => `<a class="${cls}" href="${hash}">${text}</a>`;
+ const goto = (hash, text, cls = "btn btn-sm btn-outline-emerald") => {
+  const pages = {
+    "#home": "/",
+    "#destinations": "/destinations",
+    "#packages": "/packages",
+    "#hotels": "/hotels",
+    "#planner": "/planner",
+    "#about": "/about",
+    "#contact": "/contact"
+  };
 
-  /* --- small cards --- */
+  const href = pages[hash] || hash;
+
+  return `<a class="${cls}" href="${href}">${text}</a>`;
+};  
+/* --- small cards --- */
   const destRow = (d) => `
     <li class="dash-row">
       <span><strong>${esc(d.name)}</strong><br><small class="text-muted">${esc(d.region)}</small></span>

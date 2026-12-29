@@ -22,22 +22,23 @@
   /* ---------------------------------------------------------------- config */
   const NAV = {
     /* spy = page sections that should highlight this item while scrolling */
-    primary: [
-      { id: "home", label: "Home", href: "#home", icon: "bi-house-door", spy: ["home", "offers", "featured", "why"] },
-      { id: "destinations", label: "Destinations", href: "#destinations", icon: "bi-geo-alt", spy: ["destinations", "inspiration", "stories"] },
-      { id: "packages", label: "Tour Packages", href: "#packages", icon: "bi-backpack2", spy: ["packages", "group-tours", "pickup"] },
-      { id: "hotels", label: "Hotels & Stays", href: "#hotels", icon: "bi-building", spy: ["hotels"] },
-      { id: "planner", label: "Plan Your Trip", href: "#planner", icon: "bi-compass", cta: true, spy: ["planner", "how-it-works"] },
-      { id: "about", label: "About Us", href: "#about", icon: "bi-info-circle", secondary: true, spy: ["about"] },
-      { id: "contact", label: "Contact", href: "#contact", icon: "bi-envelope", secondary: true, spy: ["contact", "faq"] }
-    ],
-    more: [
-      { label: "Weekly group tours", href: "#group-tours", icon: "bi-people" },
-      { label: "Pickup & departures", href: "#pickup", icon: "bi-bus-front" },
-      { label: "How it works", href: "#how-it-works", icon: "bi-list-check" },
-      { label: "Stories & guides", href: "#stories", icon: "bi-journal-richtext" },
-      { label: "FAQs", href: "#faq", icon: "bi-patch-question" }
-    ],
+  primary: [
+  { id: "home", label: "Home", href: "/", icon: "bi-house-door" },
+  { id: "destinations", label: "Destinations", href: "/destinations", icon: "bi-geo-alt" },
+  { id: "packages", label: "Tour Packages", href: "/packages", icon: "bi-backpack2" },
+  { id: "hotels", label: "Hotels & Stays", href: "/hotels", icon: "bi-building" },
+  { id: "planner", label: "Plan Your Trip", href: "/planner", icon: "bi-compass", cta: true },
+  { id: "about", label: "About Us", href: "/about", icon: "bi-info-circle", secondary: true },
+  { id: "contact", label: "Contact", href: "/contact", icon: "bi-envelope", secondary: true }
+],
+
+   more: [
+  { label: "Weekly group tours", href: "/#group-tours", icon: "bi-people" },
+  { label: "Pickup & departures", href: "/#pickup", icon: "bi-bus-front" },
+  { label: "How it works", href: "/#how-it-works", icon: "bi-list-check" },
+  { label: "Stories & guides", href: "/#stories", icon: "bi-journal-richtext" },
+  { label: "FAQs", href: "/#faq", icon: "bi-patch-question" }
+],
     dashboard: [
       { group: "My Travel", items: [
         { id: "overview", label: "Dashboard", icon: "bi-grid-1x2" },
@@ -166,25 +167,31 @@
     },
     spySections: null,
     updateSpy() {
-      if (Router.view !== "public") return;
-      if (!this.spySections) {                         // sections in page order (not config order)
-        const map = {};
-        NAV.primary.forEach((i) => i.spy.forEach((s) => { map[s] = i.id; }));
-        this.spySections = Object.keys(map).map((sid) => ({ el: document.getElementById(sid), nav: map[sid] })).filter((x) => x.el)
-          .sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-      }
-      const line = NAV_H + window.innerHeight * 0.3;
-      let current = null, lastVisible = null;
-      this.spySections.forEach((x) => {
-        if (x.el.classList.contains("d-none")) return;
-        const r = x.el.getBoundingClientRect();
-        if (r.height === 0) return;
-        lastVisible = x.nav;
-        if (r.top <= line) current = x.nav;
-      });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = lastVisible;
-      PublicNav.setActive(current);
-    },
+  if (Router.view !== "public") return;
+
+  const currentPage = location.pathname.replace(/\/$/, "") || "/";
+
+  const pageMap = {
+    "/": "home",
+    "/index.html": "home",
+    "/home": "home",
+    "/destinations": "destinations",
+    "/destinations.html": "destinations",
+    "/packages": "packages",
+    "/packages.html": "packages",
+    "/hotels": "hotels",
+    "/hotels.html": "hotels",
+    "/planner": "planner",
+    "/planner.html": "planner",
+    "/about": "about",
+    "/about.html": "about",
+    "/contact": "contact",
+    "/contact.html": "contact"
+  };
+
+  const activePage = pageMap[currentPage] || "home";
+  this.setActive(activePage);
+},
     setActive(id) {
       $$("#mainNav [data-nav], #publicDrawer [data-nav]").forEach((a) => {
         const on = a.dataset.nav === id;
@@ -271,8 +278,22 @@
     },
     /** Leave the dashboard (if open) and show a public section. */
     goPublic(id) {
-      if (location.hash === "#" + id) this.apply(); else location.hash = "#" + id;
-    },
+  const pages = {
+    home: "/",
+    destinations: "/destinations",
+    packages: "/packages",
+    hotels: "/hotels",
+    planner: "/planner",
+    about: "/about",
+    contact: "/contact"
+  };
+
+  const target = pages[id];
+
+  if (target) {
+    window.location.href = target;
+  }
+},
     goDashboard(section) {
       const target = "#dashboard/" + (section || "overview");
       if (location.hash === target) this.apply(); else location.hash = target;
