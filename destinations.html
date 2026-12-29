@@ -22,7 +22,7 @@
   <header id="mainHeader">
     <nav class="navbar bt-navbar fixed-top" id="mainNav" aria-label="Primary">
       <div class="bt-nav-inner">
-        <a class="bt-brand" href="index.html" aria-label="BEYOND TRAVELS home">
+        <a class="bt-brand" href="/" aria-label="BEYOND TRAVELS home">
           <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false">
             <rect width="64" height="64" rx="14" fill="#0B6973"/>
             <path d="M6 50 24 20l9 14 7-9 18 25z" fill="#EAF1EF"/>
@@ -33,7 +33,7 @@
         </a>
         <ul class="bt-nav-list" id="navList"></ul>
         <div class="bt-nav-actions">
-          <a class="btn btn-accent bt-cta" href="planner.html" data-nav="planner"><i class="bi bi-compass me-1" aria-hidden="true"></i>Plan Your Trip</a>
+          <a class="btn btn-accent bt-cta" href="/planner" data-nav="planner"><i class="bi bi-compass me-1" aria-hidden="true"></i>Plan Your Trip</a>
           <a class="bt-signin-btn" href="#signin" id="navSignIn"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Sign In</a>
           <a class="bt-icon-btn" href="#dashboard" id="navProfile" aria-label="My Travel dashboard" title="My Travel" hidden><i class="bi bi-person-circle" aria-hidden="true"></i></a>
           <button type="button" class="bt-icon-btn" id="navSignOut" data-auth="signout" aria-label="Sign Out" title="Sign Out" hidden><i class="bi bi-box-arrow-right" aria-hidden="true"></i></button>
@@ -47,7 +47,7 @@
   <div class="bt-backdrop" id="publicBackdrop"></div>
   <aside class="bt-drawer" id="publicDrawer" role="dialog" aria-modal="true" aria-label="Site menu">
     <div class="bt-drawer-head">
-      <a class="bt-brand" href="index.html" aria-label="BEYOND TRAVELS home">
+      <a class="bt-brand" href="/" aria-label="BEYOND TRAVELS home">
         <svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0B6973"/><path d="M6 50 24 20l9 14 7-9 18 25z" fill="#EAF1EF"/><circle cx="47" cy="17" r="4" fill="#C5A46D"/></svg>
         <span class="brand-text">BEYOND <span>TRAVELS</span></span>
       </a>
@@ -71,7 +71,7 @@
       </a>
       <span class="dash-topbar-title d-none d-md-inline">My Travel</span>
       <span class="dash-user ms-auto d-none d-lg-inline" id="dashUser"></span>
-      <a class="btn btn-sm btn-outline-emerald" href="index.html"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i><span class="d-none d-sm-inline">Back to website</span><span class="d-sm-none">Website</span></a>
+      <a class="btn btn-sm btn-outline-emerald" href="/"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i><span class="d-none d-sm-inline">Back to website</span><span class="d-sm-none">Website</span></a>
       <button type="button" class="btn btn-sm btn-emerald" data-auth="signout"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Sign Out</button>
     </header>
     <div class="dash-body">
@@ -84,7 +84,7 @@
         </div>
         <nav class="dash-nav" id="dashNav" aria-label="Dashboard"></nav>
         <div class="dash-side-foot">
-          <a class="dash-link" href="index.html" data-label="Back to website"><i class="bi bi-box-arrow-up-left" aria-hidden="true"></i><span class="dash-link-text">Back to website</span></a>
+          <a class="dash-link" href="/" data-label="Back to website"><i class="bi bi-box-arrow-up-left" aria-hidden="true"></i><span class="dash-link-text">Back to website</span></a>
           <button type="button" class="dash-link dash-link-btn" data-auth="signout" data-label="Sign Out"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="dash-link-text">Sign Out</span></button>
           <p class="dash-side-user dash-link-text" id="dashSideUser"></p>
         </div>
@@ -96,11 +96,11 @@
   <!-- ===================== SIGN IN / SIGN UP (js/auth.js) ===================== -->
   <div class="dash auth-page" id="authApp" hidden>
     <header class="dash-topbar">
-      <a class="bt-brand" href="index.html" aria-label="BEYOND TRAVELS home">
+      <a class="bt-brand" href="/" aria-label="BEYOND TRAVELS home">
         <svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0B6973"/><path d="M6 50 24 20l9 14 7-9 18 25z" fill="#EAF1EF"/><circle cx="47" cy="17" r="4" fill="#C5A46D"/></svg>
         <span class="brand-text">BEYOND <span>TRAVELS</span></span>
       </a>
-      <a class="btn btn-sm btn-outline-emerald ms-auto" href="index.html"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to website</a>
+      <a class="btn btn-sm btn-outline-emerald ms-auto" href="/"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to website</a>
     </header>
     <main class="auth-main" id="authMain" tabindex="-1"></main>
   </div>
@@ -177,18 +177,18 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <a class="navbar-brand d-flex align-items-center gap-2 mb-3" href="index.html" aria-label="BEYOND TRAVELS home">
+          <a class="navbar-brand d-flex align-items-center gap-2 mb-3" href="/" aria-label="BEYOND TRAVELS home">
             <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0B6973"/><path d="M6 50 24 20l9 14 7-9 18 25z" fill="#EAF1EF"/><circle cx="47" cy="17" r="4" fill="#C5A46D"/></svg>
             <span class="brand-text">BEYOND <span>TRAVELS</span></span>
           </a>
           <p class="text-mint small">Discover, compare and plan journeys across Northern Pakistan and beyond.</p>
         </div>
         <div class="col-6 col-lg-2"><h2 class="h6 text-white">Quick links</h2>
-          <ul class="list-unstyled footer-links"><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="packages.html">Tour Packages</a></li><li><a href="hotels.html">Hotels &amp; Stays</a></li><li><a href="planner.html">Plan Your Trip</a></li><li><a href="contact.html#faq">FAQ</a></li></ul></div>
+          <ul class="list-unstyled footer-links"><li><a href="/">Home</a></li><li><a href="/destinations">Destinations</a></li><li><a href="/packages">Tour Packages</a></li><li><a href="/hotels">Hotels &amp; Stays</a></li><li><a href="/planner">Plan Your Trip</a></li><li><a href="/contact#faq">FAQ</a></li></ul></div>
         <div class="col-6 col-lg-3"><h2 class="h6 text-white">Destinations</h2>
           <ul class="list-unstyled footer-links" id="footerDestinations"></ul></div>
         <div class="col-12 col-lg-3"><h2 class="h6 text-white">Explore</h2>
-          <ul class="list-unstyled footer-links"><li><a href="packages.html#group-tours">Weekly group tours</a></li><li><a href="packages.html#pickup">Pickup &amp; departures</a></li><li><a href="hotels.html">Hotel directory</a></li><li><a href="contact.html">Contact</a></li><li><a href="#dashboard">My Travel dashboard</a></li></ul></div>
+          <ul class="list-unstyled footer-links"><li><a href="/packages#group-tours">Weekly group tours</a></li><li><a href="/packages#pickup">Pickup &amp; departures</a></li><li><a href="/hotels">Hotel directory</a></li><li><a href="/contact">Contact</a></li><li><a href="#dashboard">My Travel dashboard</a></li></ul></div>
       </div>
       <hr class="border-secondary-subtle my-4">
       <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-mint">

@@ -74,6 +74,7 @@
   /** Shows a modal; if another one is open, closes it first so they don't stack. */
   function showModal(id) {
     const target = document.getElementById(id);
+    if (!target && BT.sectionUrls[id]) { window.location.assign(BT.sectionUrls[id]); return; }
     const open = $$(".modal.show").filter((m) => m.id !== id);
     if (!hasBootstrap) return;
     if (!open.length) { getModal(id).show(); return; }
@@ -220,6 +221,7 @@
   /* ----------------------------------------------------------- featured grid */
   const FEATURED_IDS = ["skardu-explorer", "hunza-skardu-explorer", "hunza-khunjerab-5d", "fairy-meadows-nanga-parbat-5d", "neelum-valley-3d", "weekly-naran-shogran-babusar-saif-3d"];
   function renderFeatured() {
+    if (!document.getElementById("featuredGrid")) return;
     const grid = $("#featuredGrid");
     grid.innerHTML = FEATURED_IDS.map(pkgById).filter(Boolean).map((p) => packageCard(p, { col: "col-md-6 col-lg-4", idPrefix: "pkf" })).join("");
     initTooltips(grid);
@@ -286,6 +288,7 @@
   }
 
   function renderPackages() {
+    if (!document.getElementById("pkgGrid")) return;
     const f = readPackageFilters();
     const result = sortPackages(filterPackages(packages, f), f.sort);
     $("#pkgGrid").innerHTML = result.map((p) => packageCard(p)).join("");
@@ -306,6 +309,7 @@
 
   /* ------------------------------------------------------------ group tours */
   function renderGroupTable() {
+    if (!document.getElementById("groupTableBody")) return;
     const rows = packages.filter((p) => p.group === "weekly-group");
     $("#groupTableBody").innerHTML = rows.map((p) => {
       const cell = (city) => {
@@ -382,6 +386,7 @@
   }
 
   function renderDestinations() {
+    if (!document.getElementById("destGrid")) return;
     const list = filterDestinations();
     $("#destGrid").innerHTML = list.map(destinationCard).join("");
     $("#destCount").textContent = `Showing ${list.length} of ${destinations.length} destinations`;
@@ -389,6 +394,7 @@
   }
 
   function renderDestinationCarousel() {
+    const $ = (s) => document.querySelector(s) || document.createElement("input"); // element may be on another page
     const picks = ["hunza", "skardu", "fairy-meadows", "neelum"].map(destById).filter(Boolean);
     $("#destCarouselIndicators").innerHTML = picks.map((d, i) =>
       `<button type="button" data-bs-target="#destCarousel" data-bs-slide-to="${i}" ${i === 0 ? 'class="active" aria-current="true"' : ""} aria-label="Slide ${i + 1}: ${esc(d.name)}"></button>`).join("");
@@ -519,6 +525,7 @@
   }
 
   function renderHotels() {
+    if (!document.getElementById("hotelGrid")) return;
     const all = filteredHotels();
     const visible = all.slice(0, state.hotelLimit);
     $("#hotelGrid").innerHTML = visible.map(hotelCard).join("");
@@ -680,6 +687,7 @@
   /* ------------------------------------------------------- accommodation UI */
   function renderAccommodationRadios(containerId, name) {
     const box = $("#" + containerId);
+    if (!box) return;
     box.innerHTML = BT.accommodationOptions.map((o) => `
       <div class="col-sm-6">
         <div class="acc-option">
@@ -691,6 +699,7 @@
   }
 
   function setAccommodationPref(value) {
+    const $ = (s) => document.querySelector(s) || document.createElement("input"); // element may be on another page
     if (!BT.accommodationOptions.some((o) => o.value === value)) return;
     state.accommodationPref = value;
     safeStorage("set", "bt.accommodationPref", value);
@@ -715,6 +724,7 @@
 
   /* --------------------------------------------------------------- planner */
   function populatePlannerPackages() {
+    if (!document.getElementById("plannerForm")) return;
     const destId = $("#plDestination").value;
     const list = sortPackages(packages.filter((p) => !destId || p.destinationIds.includes(destId)), "name-asc");
     const current = $("#plPackage").value;
@@ -743,6 +753,7 @@
   function summaryRow(label, value) { return `<div class="sum-row"><span>${esc(label)}</span><span>${value}</span></div>`; }
 
   function renderPlannerSummary() {
+    if (!document.getElementById("plannerForm")) return;
     const box = $("#plSummary");
     const pkg = pkgById($("#plPackage").value);
     syncCategoryAvailability(pkg);
@@ -889,6 +900,7 @@
 
   /* ---------------------------------------------------------- hero search */
   function populateHeroSearch() {
+    const $ = (s) => document.querySelector(s) || document.createElement("input"); // element may be on another page
     $("#hsDestination").innerHTML = `<option value="">Select destination</option><option value="all">All destinations</option>` +
       destinations.map((d) => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");
     $("#hsCity").innerHTML = `<option value="">Any city</option>` + config.departureCities.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
@@ -906,28 +918,38 @@
     form.classList.add("was-validated");
     if (!form.checkValidity()) { const first = $(":invalid", form); if (first) first.focus(); return; }
 
-    const city = $("#hsCity").value;
+    if (!document.getElementById("pkgGrid")) {           // results are shown on the Tour Packages page
+      const values = ["hsDestination", "hsDuration", "hsCity", "hsDate", "hsTravelers", "hsAccommodation"].map((i) => [i, $("#" + i).value]);
+      sessionStorage.setItem("bt.search", JSON.stringify(values));
+      window.location.assign("/packages");
+      return;
+    }
+    applySearch((i) => $("#" + i));
+  }
+  function applySearch(field) {
+    const dest = field("hsDestination"), date = field("hsDate"), trav = field("hsTravelers");
+    const city = field("hsCity").value;
     const baseCity = city.split(" ")[0];
     const filterCity = ["Lahore", "Islamabad"].includes(baseCity) ? baseCity : "";
     const destObj = dest.value === "all" ? null : destById(dest.value);
     state.destinationId = destObj ? destObj.id : null;
 
     resetFilterControlsOnly();
-    $("#pkgDuration").value = $("#hsDuration").value;
+    $("#pkgDuration").value = field("hsDuration").value;
     $("#pkgCity").value = filterCity;
-    const pref = $("#hsAccommodation").value;
+    const pref = field("hsAccommodation").value;
     setAccommodationPref(pref);
     $("#pkgAccommodation").value = pref === "hotel" ? "" : "custom";
 
     // carry the criteria into the planner and booking form
-    $("#plDestination").value = destObj ? destObj.id : "";
+    if ($("#plDestination")) $("#plDestination").value = destObj ? destObj.id : "";
     populatePlannerPackages();
-    $("#plDate").value = date.value; $("#plTravelers").value = trav.value; $("#plCity").value = city;
+    if ($("#plDate")) $("#plDate").value = date.value; if ($("#plTravelers")) $("#plTravelers").value = trav.value; if ($("#plCity")) $("#plCity").value = city;
     state.bookingContext = { city, date: date.value, travelers: trav.value };
 
     state.searchCriteria = {
-      destination: destObj ? destObj.name : "All destinations", duration: $("#hsDuration").selectedOptions[0].textContent,
-      city: city || "Any city", date: humanDate(date.value), travelers: trav.value, accommodation: $("#hsAccommodation").selectedOptions[0].textContent
+      destination: destObj ? destObj.name : "All destinations", duration: (field("hsDuration").value ? field("hsDuration").value.replace("-99", "+") + " days" : "Any length"),
+      city: city || "Any city", date: humanDate(date.value), travelers: trav.value, accommodation: (BT.accommodationOptions.find((o) => o.value === pref) || {}).title
     };
     renderSearchSummary(city, filterCity);
     renderPackages();
@@ -954,6 +976,7 @@
 
   /* ------------------------------------------------------------- booking */
   function populateBookingSelects() {
+    const $ = (s) => document.querySelector(s) || document.createElement("input"); // element may be on another page
     $("#bkPackage").innerHTML = `<option value="">Select a package</option>` +
       sortPackages(packages, "name-asc").map((p) => `<option value="${esc(p.id)}">${esc(p.name)} (${durationText(p.durationDays)})</option>`).join("") +
       `<option value="custom">Custom itinerary / not sure yet</option>`;
@@ -1136,6 +1159,7 @@
   }
 
   function renderContactInfo() {
+    const $ = (s) => document.querySelector(s) || document.createElement("input"); // element may be on another page
     const c = config.contact;
     const items = [];
     if (c.email) items.push(["bi-envelope", `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`]);
@@ -1221,6 +1245,7 @@
 
   /* --------------------------------------------------------- static content */
   function renderStatic() {
+    const $ = (s) => document.querySelector(s) || document.createElement("input"); // element may be on another page
     const why = [
       ["bi-map", "Personalized trip planning", "Tell us your dates, group and budget, and we help shape the trip."],
       ["bi-house-heart", "Flexible accommodation choices", "Hotel-inclusive, own cottage, or separate stay: you decide."],
@@ -1273,6 +1298,7 @@
   }
 
   function renderDepartureBoard() {
+    if (!document.getElementById("departureBoard")) return;
     const count = (day, city) => packages.filter((p) => p.departureSchedule.some((d) => d.city === city && d.days.includes(day))).length;
     $("#departureBoard").innerHTML = WEEKDAYS.map((day) => {
       const cell = (city) => {
@@ -1284,6 +1310,7 @@
   }
 
   function renderPromotions() {
+    const $ = (s) => document.querySelector(s) || document.createElement("input"); // element may be on another page
     const live = promotions.filter((p) => p.eligiblePackageIds.some((id) => pricing.getEligiblePromotion(pkgById(id), [p])));
     const badge = $("#heroPromoBadge");
     const offer = $("#promoOffer");
@@ -1317,6 +1344,7 @@
 
   /* ---------------------------------------------------------- populate selects */
   function populateFilterSelects() {
+    const $ = (s) => document.querySelector(s) || document.createElement("input"); // element may be on another page
     const opts = (items, first) => `<option value="">${first}</option>` + items.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
     $("#destRegion").innerHTML = opts([...new Set(destinations.map((d) => d.region))].sort(), "All regions");
     $("#destType").innerHTML = opts([...new Set(destinations.flatMap((d) => d.adventure))].sort(), "All types");
@@ -1338,6 +1366,12 @@
   /* ------------------------------------------------------------ event wiring */
   function handleAction(btn, e) {
     const { action, id } = btn.dataset;
+    const needs = { "plan-destination": "planner", "load-plan": "planner", "filter-day": "packages", "apply-budget": "packages" }[action];
+    if (needs && !document.getElementById(needs)) {      // finish this on the page that has the section
+      sessionStorage.setItem("bt.pending", JSON.stringify({ ...btn.dataset }));
+      window.location.assign("/" + needs);
+      return;
+    }
     switch (action) {
       case "view-package": openPackage(id); break;
       case "book-package": {
@@ -1435,6 +1469,7 @@
   function debounce(fn, ms = 180) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
 
   function wireEvents() {
+    const $ = (s) => document.querySelector(s) || document.createElement("input"); // element may be on another page
     // one delegated handler for every data-action control, including re-rendered ones
     document.addEventListener("click", (e) => {
       const legal = e.target.closest("[data-legal]");
@@ -1518,6 +1553,19 @@
   }
 
   /* -------------------------------------------------------------------- init */
+  /** Finish a search or button press that started on a different page. */
+  function resumeFromOtherPage() {
+    const take = (key) => { const v = sessionStorage.getItem(key); sessionStorage.removeItem(key); return v && JSON.parse(v); };
+    const search = take("bt.search");
+    if (search && document.getElementById("pkgGrid")) {
+      const values = Object.fromEntries(search);
+      applySearch((i) => ({ value: values[i] }));
+      scrollToSection("packages");
+    }
+    const pending = take("bt.pending");
+    if (pending) handleAction({ dataset: pending }, new Event("click"));
+  }
+
   function init() {
     populateFilterSelects();
     populateHeroSearch();
@@ -1535,7 +1583,7 @@
     renderDepartureBoard();
     renderContactInfo();
     populatePlannerPackages();
-    $("#plRoomWrap").classList.toggle("d-none", state.accommodationPref !== "hotel");
+    $("#plRoomWrap")?.classList.toggle("d-none", state.accommodationPref !== "hotel");
     $("#bkRoomWrap").classList.toggle("d-none", state.accommodationPref !== "hotel");
     renderPlannerSummary();
     updateBookingSummary();
@@ -1543,6 +1591,7 @@
     initTooltips();
     applyPreferences();
     prefillProfile();
+    resumeFromOtherPage();
   }
 
   // small API for the navigation and dashboard modules

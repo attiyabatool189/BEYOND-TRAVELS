@@ -19,6 +19,9 @@
   const mqMobile = window.matchMedia("(max-width: 767.98px)");
   const NAV_H = 72;
 
+  // where each section lives, for old "#section" links and buttons
+  BT.sectionUrls = {"home": "/", "destinations": "/destinations", "packages": "/packages", "hotels": "/hotels", "planner": "/planner", "about": "/about", "contact": "/contact", "group-tours": "/packages#group-tours", "pickup": "/packages#pickup", "how-it-works": "/planner#how-it-works", "stories": "/destinations#stories", "inspiration": "/destinations#inspiration", "faq": "/contact#faq"};
+
   /* ---------------------------------------------------------------- config */
   const NAV = {
     /* spy = page sections that should highlight this item while scrolling */
@@ -33,11 +36,11 @@
 ],
 
    more: [
-  { label: "Weekly group tours", href: "/#group-tours", icon: "bi-people" },
-  { label: "Pickup & departures", href: "/#pickup", icon: "bi-bus-front" },
-  { label: "How it works", href: "/#how-it-works", icon: "bi-list-check" },
-  { label: "Stories & guides", href: "/#stories", icon: "bi-journal-richtext" },
-  { label: "FAQs", href: "/#faq", icon: "bi-patch-question" }
+  { label: "Weekly group tours", href: "/packages#group-tours", icon: "bi-people" },
+  { label: "Pickup & departures", href: "/packages#pickup", icon: "bi-bus-front" },
+  { label: "How it works", href: "/planner#how-it-works", icon: "bi-list-check" },
+  { label: "Stories & guides", href: "/destinations#stories", icon: "bi-journal-richtext" },
+  { label: "FAQs", href: "/contact#faq", icon: "bi-patch-question" }
 ],
     dashboard: [
       { group: "My Travel", items: [
@@ -307,6 +310,9 @@
       ["#mainHeader", "#main", ".bt-footer"].forEach((s) => { const n = $(s); if (n) n.hidden = false; });
       $("#skipLink").setAttribute("href", "#main");
       document.title = BT.baseTitle;
+      // the section is on another page: go there
+      if (id && id !== "home" && BT.sectionUrls[id] && !document.getElementById(id)) { window.location.assign(BT.sectionUrls[id]); return; }
+      if (this.firstRun && id) requestAnimationFrame(() => { const t = document.getElementById(id); if (t) t.scrollIntoView(); });
       if (was !== "public") {                       // browser couldn't scroll while the page was hidden
         const t = id && document.getElementById(id);
         if (t) t.scrollIntoView({ behavior: "auto", block: "start" }); else window.scrollTo(0, 0);

@@ -283,7 +283,7 @@
     } else if (kind === "dashboard") {
       closeOpenModal(() => BT.router && BT.router.goDashboard("inquiries"));
     } else if (kind === "goto") {
-      closeOpenModal(() => { const t = document.getElementById(b.dataset.target); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      closeOpenModal(() => { const t = document.getElementById(b.dataset.target); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); else window.location.assign((BT.sectionUrls || {})[b.dataset.target] || "/"); });
     }
   });
 
